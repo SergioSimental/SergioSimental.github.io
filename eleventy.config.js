@@ -8,6 +8,12 @@ export default function (eleventyConfig) {
   // site is served from a sub-path. Set PATH_PREFIX to change it (see README).
   eleventyConfig.addPlugin(HtmlBasePlugin);
 
+  // Analytics (Umami) only in the GitHub Actions build served from the site root, so local
+  // previews and the old /portfolio/ copy aren't counted.
+  eleventyConfig.addGlobalData("analytics", {
+    enabled: process.env.GITHUB_ACTIONS === "true" && (process.env.PATH_PREFIX || "/") === "/",
+  });
+
   // Files copied to the site as-is. Images are handled by the image
   // transform below, CSS by the "css" extension.
   eleventyConfig.addPassthroughCopy("src/assets/js");

@@ -17,6 +17,10 @@
   <link rel="stylesheet" href="{{ pageStyles }}">
   {%- endif %}
   <script src="/assets/js/site.js" defer></script>
+  {%- if analytics.enabled and site.umamiWebsiteId %}
+  <!-- Umami: cookie-free visit counts. data-domains stops counting anywhere but the live site. -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="{{ site.umamiWebsiteId }}" data-domains="{{ site.umamiDomain }}"></script>
+  {%- endif %}
   {%- if pageScript %}
   {#- Extra code for one page only (e.g. the Connect 4 game), so other pages stay light. #}
   <script type="module" src="{{ pageScript }}"></script>

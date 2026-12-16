@@ -13,7 +13,7 @@ permalink: /
     <li>{{ site.location }}</li>
   </ul>
   <div class="hero__actions no-print">
-    <a class="btn btn--primary btn--lg" href="{{ site.resumePdf }}">{% include "partials/icon-download.njk" %}Download resume</a>
+    <a class="btn btn--primary btn--lg" href="{{ site.resumePdf }}" data-umami-event="Download resume" data-umami-event-location="hero">{% include "partials/icon-download.njk" %}Download resume</a>
     <a class="btn btn--outline btn--lg" href="/projects/">See projects →</a>
   </div>
 </section>

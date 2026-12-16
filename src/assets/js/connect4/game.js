@@ -193,6 +193,13 @@ function place(col) {
   lastMove = { col, row, animate: true };
 }
 
+// Records a finished game in the site's analytics (Umami), if it's loaded. Never throws.
+function recordFinish(result) {
+  try {
+    window.umami?.track("Connect 4 finished", { result, level: gameLevel, moves: moves.length });
+  } catch {}
+}
+
 // Returns a message if the game just ended, otherwise null.
 function checkEnd() {
   const line = board.winningLine();
@@ -202,12 +209,14 @@ function checkEnd() {
     const where = line.cells.map((i) => Math.floor(i / ROWS) + 1);
     const columns = [...new Set(where)];
     const span = columns.length === 1 ? `in column ${columns[0]}` : `across columns ${columns[0]} to ${columns[columns.length - 1]}`;
+    recordFinish(line.player === HUMAN ? "you won" : "computer won");
     return line.player === HUMAN
       ? `You win! Four in a row ${span}. Press New game to play again.`
       : `The computer wins with four in a row ${span}. Press New game to try again.`;
   }
   if (board.isFull()) {
     gameOver = true;
+    recordFinish("draw");
     return "It's a draw: the board is full. Press New game to play again.";
   }
   return null;
