@@ -1,6 +1,6 @@
 ---
 title: Connect 4 vs. AI
-order: 2
+order: 3
 badge: CS 3520 · team project
 summary: >-
   Connect 4 against an AI opponent that searches the game tree with minimax and

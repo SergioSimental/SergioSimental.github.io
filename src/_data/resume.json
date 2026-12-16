@@ -35,7 +35,7 @@
     }
   ],
   "skills": [
-    { "label": "Languages", "items": ["Kotlin", "Java", "XML", "TypeScript"] },
+    { "label": "Languages", "items": ["Kotlin", "Java", "Python", "XML", "TypeScript"] },
     { "label": "Mobile", "items": ["Android", "Jetpack Compose", "Coroutines", "Retrofit", "Hilt", "MVVM", "MVC"] },
     { "label": "Testing", "items": ["JUnit", "Mockito", "Espresso", "Robolectric", "UI automation"] },
     { "label": "Cloud & tools", "items": ["AWS Lambda", "Firebase", "REST APIs", "CI/CD", "Agile"] },

@@ -1,6 +1,6 @@
 ---
 title: Voxel World (Minecraft clone)
-order: 3
+order: 4
 badge: CS 4450 · final project
 summary: >-
   An explorable block world with textured grass, sand and water, rendered in
