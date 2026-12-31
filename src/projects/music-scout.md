@@ -1,19 +1,24 @@
 ---
 title: Music Scout
 order: 2
-badge: "● In progress"
+badge: "● Windows app · v1.1"
 summary: >-
-  A Python agent that finds music you haven't heard yet. It reads your Spotify taste,
+  A desktop app that finds music you haven't heard yet. It reads your Spotify taste,
   branches out through related artists, drops everything you already know, and checks
   that each artist is a real human act rather than an AI content farm before adding
-  their best tracks to a new private playlist. It learns from what you keep, like or
-  remove, and writes a report explaining every pick.
+  their best tracks to a new private playlist. It learns from what you follow, like,
+  save or remove, shows which genres and artists lead to your hits, and writes a report
+  explaining every pick.
 highlights:
   - Scores each artist on independent evidence from MusicBrainz, Wikidata, Wikipedia, Discogs and Deezer to filter out AI-generated content farms
-  - Built around Spotify's strict API limits, with caching, retries and about 30–60 requests per run
-  - 264 offline tests with pytest
-tech: [Python, Spotify Web API, MusicBrainz, pytest]
+  - Windows installer with a guided Spotify setup, scheduled playlists, update checks, and insights and genre maps of what works for you
+  - Built around Spotify's strict API limits, with caching and retries
+  - 735 offline tests with pytest, including headless tests of the app window
+tech: [Python, PySide6 (Qt), Spotify Web API, MusicBrainz, pytest]
 links:
+  - label: Download for Windows
+    href: https://github.com/SergioSimental/music-discovery-agent/releases/latest
+    primary: true
   - label: Source code
     href: https://github.com/SergioSimental/music-discovery-agent
 media:
